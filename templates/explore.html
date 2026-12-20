@@ -1,0 +1,46 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Explore Skills 🔍</h1>
+<p class="subtitle">Find people to exchange skills with.</p>
+
+<form method="GET" action="/explore">
+    <input type="text" name="search"
+           placeholder="Search Python, Design, Photography..."
+           value="{{ request.args.get('search','') }}">
+    <button class="btn">Search Skills</button>
+</form>
+
+<div class="grid">
+    {% for person in users %}
+    <div class="user-card">
+        <div class="card-icon">👤</div>
+
+        <h3>{{ person.name }}</h3>
+        <p>{{ person.bio or 'SkillSwap community member' }}</p>
+
+        <p><strong>Skills Offered:</strong><br>
+            {{ person.skills or 'Not added yet' }}
+        </p>
+
+        <p><strong>Wants to Learn:</strong><br>
+            {{ person.learn or 'Not added yet' }}
+        </p>
+
+        <form method="POST" action="/swap/{{ person.id }}">
+            <input name="offered_skill"
+                   placeholder="Skill you can teach" required>
+
+            <input name="wanted_skill"
+                   placeholder="Skill you want to learn" required>
+
+            <button class="btn">Send Swap Request</button>
+        </form>
+    </div>
+    {% else %}
+    <p>No users found. Try another search.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

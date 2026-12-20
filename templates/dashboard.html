@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Hello, {{ user.name }}! 👋</h1>
+<p>Welcome to your SkillSwap dashboard.</p>
+
+<div class="stats">
+    <div class="stat">
+        <h2>{{ total }}</h2>
+        <p>Total Swap Activities</p>
+    </div>
+
+    <div class="stat">
+        <h2>{{ pending }}</h2>
+        <p>Pending Requests</p>
+    </div>
+
+    <div class="stat">
+        <h2>🚀</h2>
+        <p>Keep Learning!</p>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3>Explore Skills</h3>
+        <p>Discover people and skills.</p>
+        <a href="/explore" class="btn">Explore</a>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3>Swap Requests</h3>
+        <p>Manage your exchange requests.</p>
+        <a href="/requests" class="btn">View Requests</a>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">👤</div>
+        <h3>My Profile</h3>
+        <p>Update your skills and interests.</p>
+        <a href="/profile" class="btn">Edit Profile</a>
+    </div>
+</div>
+
+{% endblock %}

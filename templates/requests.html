@@ -1,0 +1,53 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>My Swap Requests 🔄</h1>
+
+<section class="section">
+    <h2>Received Requests</h2>
+
+    <div class="grid">
+        {% for item in received %}
+        <div class="user-card">
+            <h3>{{ item.sender_name }}</h3>
+            <p>Offers: {{ item.offered_skill }}</p>
+            <p>Wants: {{ item.wanted_skill }}</p>
+            <p class="status">{{ item.status }}</p>
+
+            {% if item.status == 'Pending' %}
+            <form method="POST"
+                  action="/request/{{ item.id }}/accept">
+                <button class="btn">Accept</button>
+            </form>
+
+            <form method="POST"
+                  action="/request/{{ item.id }}/reject">
+                <button class="btn btn-outline">Reject</button>
+            </form>
+            {% endif %}
+        </div>
+        {% else %}
+        <p>No received requests yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <h2>Sent Requests</h2>
+
+    <div class="grid">
+        {% for item in sent %}
+        <div class="user-card">
+            <h3>{{ item.receiver_name }}</h3>
+            <p>Offers: {{ item.offered_skill }}</p>
+            <p>Wants: {{ item.wanted_skill }}</p>
+            <p class="status">{{ item.status }}</p>
+        </div>
+        {% else %}
+        <p>No sent requests yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

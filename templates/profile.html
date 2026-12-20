@@ -1,0 +1,31 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="form-box">
+    <h2>My Profile 👤</h2>
+
+    <form method="POST">
+        <label>Full Name</label>
+        <input value="{{ user.name }}" disabled>
+
+        <label>Email</label>
+        <input value="{{ user.email }}" disabled>
+
+        <label>About Me</label>
+        <textarea name="bio"
+                  placeholder="Tell others about yourself">{{ user.bio }}</textarea>
+
+        <label>Skills I Can Teach</label>
+        <textarea name="skills"
+                  placeholder="Python, HTML, CSS...">{{ user.skills }}</textarea>
+
+        <label>Skills I Want to Learn</label>
+        <textarea name="learn"
+                  placeholder="Java, Photoshop...">{{ user.learn }}</textarea>
+
+        <button class="btn">Save Profile</button>
+    </form>
+</div>
+
+{% endblock %}
